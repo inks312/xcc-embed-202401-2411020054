@@ -1,0 +1,57 @@
+#include "display.h"
+#include "main.h"
+
+static void cmd(uint16_t c) { *(volatile uint16_t *)0x6C000000UL = c; }
+static void data(uint16_t d) { *(volatile uint16_t *)0x6C000080UL = d; }
+
+typedef struct {
+  uint8_t command;
+  uint8_t count;
+  uint8_t parameters[15];
+} PanelCommand;
+
+void Panel_Init(void)
+{
+  static const PanelCommand init[] = {
+    {0xCF, 3, {0x00, 0xC1, 0x30}},
+    {0xED, 4, {0x64, 0x03, 0x12, 0x81}},
+    {0xE8, 3, {0x85, 0x10, 0x7A}},
+    {0xCB, 5, {0x39, 0x2C, 0x00, 0x34, 0x02}},
+    {0xF7, 1, {0x20}},
+    {0xEA, 2, {0x00, 0x00}},
+    {0xC0, 1, {0x1B}},
+    {0xC1, 1, {0x01}},
+    {0xC5, 2, {0x30, 0x30}},
+    {0xC7, 1, {0xB7}},
+    {0x36, 1, {0x68}},
+    {0x3A, 1, {0x55}},
+    {0xB1, 2, {0x00, 0x1A}},
+    {0xB6, 2, {0x0A, 0xA2}},
+    {0xF2, 1, {0x00}},
+    {0x26, 1, {0x01}},
+    {0xE0, 15, {0x0F, 0x2A, 0x28, 0x08, 0x0E, 0x08, 0x54, 0xA9,
+                0x43, 0x0A, 0x0F, 0x00, 0x00, 0x00, 0x00}},
+    {0xE1, 15, {0x00, 0x15, 0x17, 0x07, 0x11, 0x06, 0x2B, 0x56,
+                0x3C, 0x05, 0x10, 0x0F, 0x3F, 0x3F, 0x0F}}
+  };
+  /* main() already waited 150 ms after system reset (LCD shares NRST). */
+  for (uint32_t i = 0; i < sizeof(init) / sizeof(init[0]); ++i) {
+    cmd(init[i].command);
+    for (uint32_t j = 0; j < init[i].count; ++j) data(init[i].parameters[j]);
+  }
+  cmd(0x11);
+  HAL_Delay(120);
+  cmd(0x29);
+}
+
+void Panel_Window(unsigned x, unsigned y, unsigned w, unsigned h)
+{
+    unsigned right = x + w - 1, bottom = y + h - 1;
+    cmd(0x2A);
+    data(x >> 8); data(x & 255); data(right >> 8); data(right & 255);
+    cmd(0x2B);
+    data(y >> 8); data(y & 255); data(bottom >> 8); data(bottom & 255);
+    cmd(0x2C);
+}
+
+void Panel_Pixel(uint16_t color) { data(color); }

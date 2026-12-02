@@ -1,0 +1,9 @@
+T2 PASS: split 6+1, seven ACK bytes, commit at byte 7
+T3/T4/T5 PASS: 11 invalid groups; unchanged clock; ACK for every byte
+CRLF reproduction PASS: 16 ACK, position 2, second frame rejected; reset accepts frame
+T7 logic PASS: ten ticks; midnight preserves input date and weekday
+T8 logic PASS: 40 distinct frames, 280 ACK, FF -> 00, last 18 hex
+T9 logic PASS: hour, minute and second adjusted independently
+DHT logic PASS: 40 pulses, checksum, saved readings, signed value, bad width
+T6 framebuffer PASS: Wednesday -> Monday matches all 5120 reference pixels
+T1/DHT schedule PASS: cold start, timeout, 2 s cooldown, retry, good sample, retained sample, tick wrap

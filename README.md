@@ -36,8 +36,10 @@ xcc-embed-202401-2411020054/
 │   └── screenshots/       # 现象截图
 ├── lab02_matrixkey/       # 实验二：3×4 矩阵键盘
 │   └── ...（结构同 lab01_led）
-└── 08-10_02_PWM_BreathingLED/        # 实验三：PWM 调光与按键控制呼吸灯
-    └── ...（结构同上）
+├── 08-10_02_PWM_BreathingLED/        # 实验三：PWM 调光与按键控制呼吸灯
+│   └── ...（结构同上）
+└── 1103_UART_Mobile_Web/               # 实验四：串口上报与上位机网页监测（USART1 + HTTP 服务）
+    └── ...（结构同上，另含 上位机/ Tests/ Tools/）
 ```
 
 ## 三、实验进度
@@ -47,6 +49,7 @@ xcc-embed-202401-2411020054/
 | 实验一 | LED 流水灯 | 已完成 | [`lab01_led`](lab01_led/) |
 | 实验二 | 3×4 矩阵键盘 | 已完成 | [`lab02_matrixkey`](lab02_matrixkey/) |
 | 实验三 | PWM 调光与按键控制呼吸灯 | 已完成 | [`08-10_02_PWM_BreathingLED`](08-10_02_PWM_BreathingLED/) |
+| 实验四 | 串口上报与上位机网页监测 | 已完成 | [`1103_UART_Mobile_Web`](1103_UART_Mobile_Web/) |
 
 ## 四、单个实验文件夹的内容约定
 
